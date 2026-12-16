@@ -24,6 +24,7 @@
         apiCategoriesIdOrSlugGetUrl,
         apiThemesIdOrSlugGetUrl,
     } from "../../../openapi/client/operation-paths.gen";
+    import { CAMPAIGN_MIN_REV_DAYS, CAMPAIGN_MIN_START_DATE } from "../../../utils/dates";
     import { extractId } from "../../../utils/extractId";
     import { toCollectionItems } from "../../../utils/hydra";
     import Button from "../../library/buttons/Button.svelte";
@@ -112,17 +113,6 @@
 
     const releaseDisabled = $derived.by(() => {
         return !["in_draft", "in_campaign_review.to_change"].includes($draft.latest.status!);
-    });
-
-    const releaseMinimum = $derived.by(() => {
-        if (releaseDisabled) {
-            return;
-        }
-
-        const dateMin = new Date();
-        dateMin.setDate(dateMin.getDate() + 14);
-
-        return dateMin;
     });
 
     /**
@@ -224,7 +214,9 @@
                 {#if releaseDisabled}
                     {$t("pages.project.edit.configuration.release.passed")}
                 {:else}
-                    {$t("pages.project.edit.configuration.release.subtitle")}
+                    {$t("pages.project.edit.configuration.release.subtitle", {
+                        days: CAMPAIGN_MIN_REV_DAYS,
+                    })}
                 {/if}
             </p>
         </div>
@@ -232,7 +224,7 @@
             name="release"
             class="max-w-167"
             bind:value={release}
-            min={releaseMinimum}
+            min={CAMPAIGN_MIN_START_DATE}
             disabled={releaseDisabled}
             onInput={handleReleaseChange}
         />
