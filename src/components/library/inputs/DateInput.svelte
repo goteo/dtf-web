@@ -248,7 +248,7 @@
                 firstDayOfWeek={0}
                 color="primary"
                 onselect={(v) => handleSelect(v as Date)}
-                class="mt-4 block w-full rounded-none bg-transparent p-0 shadow-none"
+                class="mt-4 block w-full rounded-none bg-transparent p-0 shadow-none dark:bg-transparent"
             />
 
             <button
