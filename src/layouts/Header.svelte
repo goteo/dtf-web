@@ -82,7 +82,7 @@
                                 <img
                                     src={logo.src}
                                     alt={logo.alt}
-                                    class="w-40 sm:w-56 object-contain"
+                                    class="w-40 object-contain sm:w-56"
                                 />
                             {:else}
                                 <Logo />
