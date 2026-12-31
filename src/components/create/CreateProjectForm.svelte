@@ -51,7 +51,7 @@
     } = $state({
         title: "",
         subtitle: "",
-        categories: [""],
+        categories: [],
         themes: [],
         calendar: {
             release: CAMPAIGN_MIN_START_DATE.toISOString(),
@@ -240,12 +240,17 @@
 
     function handleCategories(categories: Category[]) {
         selectedCategories = categories;
+        selectedCategoryIds = categories
+            .map((category) => category.id)
+            .filter((id): id is string => !!id);
+        form.categories = categoriesIri(selectedCategoryIds);
         validate("categories");
     }
 
     function handleThemes(themes: Theme[]) {
         selectedThemes = themes;
-        form.themes = toIris(themes, apiThemesIdOrSlugGetUrl);
+        selectedThemeIds = themes.map((theme) => theme.id).filter((id): id is string => !!id);
+        form.themes = themesIri(selectedThemeIds);
         validate("themes");
     }
 
@@ -344,6 +349,9 @@
         apiErrors = {};
         showError = false;
         errorMessage = "";
+
+        form.categories = categoriesIri(selectedCategoryIds);
+        form.themes = themesIri(selectedThemeIds);
 
         const result = zCreateProjectForm.safeParse(form);
 
